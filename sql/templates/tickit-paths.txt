@@ -1,0 +1,7 @@
+users,s3://redshift-downloads/tickit/allusers_pipe.txt,|,YYYY-MM-DD HH:MI:SS
+venue,s3://redshift-downloads/tickit/venue_pipe.txt,|,YYYY-MM-DD HH:MI:SS
+category,s3://redshift-downloads/tickit/category_pipe.txt,|,YYYY-MM-DD HH:MI:SS
+date,s3://redshift-downloads/tickit/date2008_pipe.txt,|,YYYY-MM-DD HH:MI:SS
+event,s3://redshift-downloads/tickit/allevents_pipe.txt,|,YYYY-MM-DD HH:MI:SS
+listing,s3://redshift-downloads/tickit/listings_pipe.txt,|,YYYY-MM-DD HH:MI:SS
+sales,s3://redshift-downloads/tickit/sales_tab.txt,\t,MM/DD/YYYY HH:MI:SS
