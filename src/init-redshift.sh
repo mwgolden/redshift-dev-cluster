@@ -8,11 +8,16 @@ DB_USER=$3
 PROFILE=$4
 REGION=${5:-us-east-1}
 
+# Anchor paths to script location
+SCRIPT_PATH="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+SQL_DDL_PATH="$SCRIPT_DIR/../sql/ddl"
+SQL_TEMPLATE_PATH="$SCRIPT_DIR/../sql/templates"
+
 echo "Initializing TICKIT schema..."
 
-for file in $(ls ../sql/ddl/*.sql | sort); do
+for file in $(ls $SQL_DIR/*.sql | sort); do
   SQL=$(<"$file")
-  ../src/run-sql.sh $CLUSTER_ID $DATABASE $DB_USER $PROFILE "$SQL"
+  $SCRIPT_PATH/run-sql.sh $CLUSTER_ID $DATABASE $DB_USER $PROFILE "$SQL"
 done
 
 echo "Copying data to TICKIT tables..."
@@ -22,10 +27,10 @@ while IFS=',' read -r table s3_path delim timeformat; do
         -e "s;{s3_path};${s3_path};g" \
         -e "s;{delim};${delim};g" \
         -e "s;{timeformat};${timeformat};g" \
-        "../sql/templates/load-template.sql"
+        "$SQL_TEMPLATE_PATH/load-template.sql"
     )
 
-    ../src/run-sql.sh $CLUSTER_ID $DATABASE $DB_USER $PROFILE "$SQL"
-done < ../sql/templates/tickit-paths.txt
+    $SCRIPT_PATH/run-sql.sh $CLUSTER_ID $DATABASE $DB_USER $PROFILE "$SQL"
+done < $SQL_TEMPLATE_PATH/tickit-paths.txt
 
 echo "Done."
